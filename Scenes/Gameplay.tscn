@@ -1,0 +1,798 @@
+[gd_scene load_steps=44 format=3 uid="uid://kaxq136mwwtn"]
+
+[ext_resource type="Texture2D" uid="uid://yyv7jx2u5440" path="res://Sprites/battle_background.png" id="1_r6v1u"]
+[ext_resource type="Script" path="res://Scripts/mainGame.gd" id="1_xghh3"]
+[ext_resource type="Texture2D" uid="uid://7ftsw26l8ru0" path="res://Sprites/character1.png" id="4_7kl8w"]
+[ext_resource type="Texture2D" uid="uid://bh0nbqpwejtje" path="res://Sprites/light.png" id="4_dgie3"]
+[ext_resource type="Script" path="res://Scripts/progress_smoothing.gd" id="5_nm7eh"]
+[ext_resource type="Texture2D" uid="uid://dbgmikjnr7e5" path="res://Sprites/card.png" id="6_5agte"]
+[ext_resource type="Script" path="res://Scripts/cardMovementgd.gd" id="6_iu75x"]
+[ext_resource type="Texture2D" uid="uid://dtrfjnghw2ml3" path="res://Sprites/blank button.png" id="7_3w145"]
+[ext_resource type="Script" path="res://Scripts/playeringame.gd" id="7_j0pmr"]
+[ext_resource type="FontFile" uid="uid://d58uaaqrylpl" path="res://Fonts/MinecraftRegular-Bmg3.otf" id="8_fm7rh"]
+[ext_resource type="Shader" path="res://Shaders/outline.gdshader" id="9_eccc5"]
+[ext_resource type="FontFile" uid="uid://brfg84na7flqy" path="res://Fonts/Tiny5-Regular.ttf" id="9_l33ao"]
+[ext_resource type="Texture2D" uid="uid://tgwhuqmh7701" path="res://Sprites/miss.png" id="12_h6agc"]
+[ext_resource type="Texture2D" uid="uid://b7n64f7wk888v" path="res://Sprites/hit.png" id="13_crxrm"]
+[ext_resource type="Script" path="res://Scripts/NUMBER_INC.gd" id="14_uhb8u"]
+[ext_resource type="Script" path="res://Scripts/button.gd" id="15_tr7qq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ki3uq"]
+texture = ExtResource("1_r6v1u")
+
+[sub_resource type="Gradient" id="Gradient_6qbdm"]
+offsets = PackedFloat32Array(0, 0.824675)
+colors = PackedColorArray(0, 0, 0, 0.733333, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2u0hh"]
+gradient = SubResource("Gradient_6qbdm")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.288991, 0.848624)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0c3ow"]
+bg_color = Color(0.6, 0.6, 0.6, 0.380392)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_412ff"]
+bg_color = Color(1, 0.196078, 0.196078, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_a43g2"]
+font = ExtResource("9_l33ao")
+font_size = 32
+
+[sub_resource type="Animation" id="Animation_m26so"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(536.5, 231)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player shadow:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Boss Shadow:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Win_Lose:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Win_Lose/WIN:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Win_Lose/VBoxContainer/Correct Answers:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_sekq8"]
+resource_name = "animation"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Win_Lose:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Win_Lose/WIN:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.166667, 0.266667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Win_Lose/VBoxContainer/Correct Answers:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.266667, 0.333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Win_Lose/VBoxContainer/Incorrect:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.333333, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Win_Lose/VBoxContainer/RETRIED:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.4, 0.466667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Win_Lose/VBoxContainer/critical:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.466667, 0.533333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Win_Lose/Defeat:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.166667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../Win_Lose/VBoxContainer/Back to Home:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.533333, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gumdu"]
+resource_name = "boss_death"
+length = 0.45
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Boss Shadow:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.166667, 0.233333, 0.3, 0.366667, 0.433333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8m3kf"]
+resource_name = "boss_miss"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../b_Miss2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.266667, 0.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_btpyo"]
+resource_name = "card_move"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(536.5, 218), Vector2(536.5, 234), Vector2(536.5, 218)]
+}
+
+[sub_resource type="Animation" id="Animation_uojjd"]
+resource_name = "player_critical"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../p_Hit:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.266667, 0.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tvyms"]
+resource_name = "player_death"
+length = 0.45
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Player shadow:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.166667, 0.233333, 0.3, 0.366667, 0.433333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_k7i0w"]
+resource_name = "player_miss"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../p_Miss:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.266667, 0.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lgu8s"]
+_data = {
+"RESET": SubResource("Animation_m26so"),
+"animation": SubResource("Animation_sekq8"),
+"boss_death": SubResource("Animation_gumdu"),
+"boss_miss": SubResource("Animation_8m3kf"),
+"card_move": SubResource("Animation_btpyo"),
+"player_critical": SubResource("Animation_uojjd"),
+"player_death": SubResource("Animation_tvyms"),
+"player_miss": SubResource("Animation_k7i0w")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_casq2"]
+shader = ExtResource("9_eccc5")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fld61"]
+font = ExtResource("9_l33ao")
+font_size = 64
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cmfm2"]
+texture = ExtResource("6_5agte")
+
+[sub_resource type="LabelSettings" id="LabelSettings_1x2fq"]
+font = ExtResource("8_fm7rh")
+font_size = 48
+font_color = Color(0.0562916, 0.0562916, 0.0562916, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lq3vg"]
+font = ExtResource("8_fm7rh")
+font_size = 32
+font_color = Color(0.800491, 0.800491, 0.800491, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kc5od"]
+bg_color = Color(0, 0, 0, 0.74902)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sudtt"]
+font = ExtResource("9_l33ao")
+font_size = 96
+font_color = Color(0.768627, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_grkwn"]
+font = ExtResource("9_l33ao")
+font_size = 96
+font_color = Color(1, 0.776471, 0.117647, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lpcgk"]
+font = ExtResource("9_l33ao")
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_k5i31"]
+font = ExtResource("9_l33ao")
+font_size = 48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nfin7"]
+shader = ExtResource("9_eccc5")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rq1xa"]
+font = ExtResource("9_l33ao")
+font_size = 72
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xghh3")
+
+[node name="Light1" type="PointLight2D" parent="."]
+position = Vector2(1703, 548)
+scale = Vector2(1.65, 0.609457)
+energy = 0.5
+shadow_enabled = true
+texture = ExtResource("4_dgie3")
+
+[node name="Light2" type="PointLight2D" parent="."]
+position = Vector2(417, 521)
+scale = Vector2(1.55885, 0.609457)
+energy = 0.5
+shadow_enabled = true
+texture = ExtResource("4_dgie3")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ki3uq")
+
+[node name="Boss Shadow" type="Sprite2D" parent="."]
+position = Vector2(1641, 637)
+scale = Vector2(12.1236, 2.9375)
+texture = SubResource("GradientTexture2D_2u0hh")
+
+[node name="Boss Character" type="Sprite2D" parent="Boss Shadow"]
+position = Vector2(-0.494904, -45.9574)
+scale = Vector2(0.549492, 2.26785)
+
+[node name="Boss Health" type="ProgressBar" parent="Boss Shadow"]
+offset_left = -31.6377
+offset_top = -213.0
+offset_right = 22.3623
+offset_bottom = -203.0
+theme_override_styles/background = SubResource("StyleBoxFlat_0c3ow")
+theme_override_styles/fill = SubResource("StyleBoxFlat_412ff")
+value = 100.0
+fill_mode = 1
+show_percentage = false
+script = ExtResource("5_nm7eh")
+
+[node name="Player Health Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -940.0
+offset_top = -429.0
+offset_right = -572.0
+offset_bottom = -357.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Player Health"
+label_settings = SubResource("LabelSettings_a43g2")
+uppercase = true
+
+[node name="Player Health Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 580.0
+offset_top = -434.0
+offset_right = 948.0
+offset_bottom = -362.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Boss Health"
+label_settings = SubResource("LabelSettings_a43g2")
+horizontal_alignment = 2
+uppercase = true
+
+[node name="Player shadow" type="Sprite2D" parent="."]
+position = Vector2(285, 635)
+scale = Vector2(5.57031, 1.27344)
+texture = SubResource("GradientTexture2D_2u0hh")
+
+[node name="Player" type="Sprite2D" parent="Player shadow"]
+position = Vector2(-0.101536, -95.509)
+scale = Vector2(1.97279, 8.62949)
+texture = ExtResource("4_7kl8w")
+script = ExtResource("7_j0pmr")
+
+[node name="Chestplate" type="Sprite2D" parent="Player shadow/Player"]
+position = Vector2(0, 1.99686)
+scale = Vector2(1, 1.00547)
+
+[node name="Leggings" type="Sprite2D" parent="Player shadow/Player"]
+position = Vector2(-2.98023e-08, 8.02281)
+
+[node name="Player Health" type="ProgressBar" parent="Player shadow"]
+offset_left = -48.2917
+offset_top = -490.011
+offset_right = 68.7083
+offset_bottom = -466.011
+theme_override_styles/background = SubResource("StyleBoxFlat_0c3ow")
+theme_override_styles/fill = SubResource("StyleBoxFlat_412ff")
+value = 100.0
+show_percentage = false
+script = ExtResource("5_nm7eh")
+
+[node name="Night" type="CanvasModulate" parent="."]
+color = Color(0.597176, 0.597176, 0.597176, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Card")
+libraries = {
+"": SubResource("AnimationLibrary_lgu8s")
+}
+playback_auto_capture_transition_type = 6
+playback_auto_capture_ease_type = 2
+speed_scale = 0.5
+script = ExtResource("6_iu75x")
+
+[node name="nextButton" type="TextureButton" parent="."]
+material = SubResource("ShaderMaterial_casq2")
+layout_mode = 0
+offset_left = 1373.0
+offset_top = 784.0
+offset_right = 1897.0
+offset_bottom = 936.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_3w145")
+stretch_mode = 5
+script = ExtResource("15_tr7qq")
+
+[node name="Label" type="Label" parent="nextButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -11.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "START"
+label_settings = SubResource("LabelSettings_fld61")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Card" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -423.5
+offset_top = -249.0
+offset_right = 423.5
+offset_bottom = 245.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_cmfm2")
+
+[node name="Card Light" type="PointLight2D" parent="Card"]
+position = Vector2(423.5, 248)
+scale = Vector2(2.20536, 2.20536)
+color = Color(0.868985, 0.868985, 0.868985, 1)
+energy = 0.3
+texture = ExtResource("6_5agte")
+
+[node name="Question" type="Label" parent="Card"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 44.0
+offset_right = 810.0
+offset_bottom = 360.0
+label_settings = SubResource("LabelSettings_1x2fq")
+autowrap_mode = 2
+
+[node name="Answer Input" type="TextEdit" parent="Card"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 403.0
+offset_right = 687.0
+offset_bottom = 456.0
+theme_override_fonts/font = ExtResource("8_fm7rh")
+theme_override_font_sizes/font_size = 40
+
+[node name="Submit Button" type="Button" parent="Card"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.278
+anchor_bottom = 0.062
+offset_left = 706.0
+offset_top = 406.0
+offset_right = 575.534
+offset_bottom = 425.372
+theme_override_fonts/font = ExtResource("9_l33ao")
+theme_override_font_sizes/font_size = 24
+text = "SUBMIT"
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 908.0
+offset_right = 1050.0
+offset_bottom = 980.0
+label_settings = SubResource("LabelSettings_lq3vg")
+
+[node name="p_Miss" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(455.781, 338.5)
+scale = Vector2(1.78125, 1.78125)
+texture = ExtResource("12_h6agc")
+
+[node name="p_Hit" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(433, 359)
+scale = Vector2(1.875, 1.875)
+texture = ExtResource("13_crxrm")
+
+[node name="b_Miss2" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(1422.06, 365)
+scale = Vector2(1.781, 1.781)
+texture = ExtResource("12_h6agc")
+
+[node name="Win_Lose" type="Panel" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kc5od")
+
+[node name="Defeat" type="Label" parent="Win_Lose"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -186.0
+offset_top = -318.0
+offset_right = 186.0
+offset_bottom = -210.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "DEFEAT!"
+label_settings = SubResource("LabelSettings_sudtt")
+
+[node name="WIN" type="Label" parent="Win_Lose"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -186.0
+offset_top = -318.0
+offset_right = 186.0
+offset_bottom = -210.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU WIN!"
+label_settings = SubResource("LabelSettings_grkwn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Win_Lose"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -186.0
+offset_right = 310.0
+offset_bottom = 314.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Correct Answers" type="Label" parent="Win_Lose/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+text = "Correct answers:"
+label_settings = SubResource("LabelSettings_lpcgk")
+uppercase = true
+
+[node name="Correct Answers Value" type="Label" parent="Win_Lose/VBoxContainer/Correct Answers"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "1000"
+label_settings = SubResource("LabelSettings_k5i31")
+script = ExtResource("14_uhb8u")
+
+[node name="Incorrect" type="Label" parent="Win_Lose/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+text = "Incorrect answers:"
+label_settings = SubResource("LabelSettings_lpcgk")
+uppercase = true
+
+[node name="Incorrect Value" type="Label" parent="Win_Lose/VBoxContainer/Incorrect"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "1000"
+label_settings = SubResource("LabelSettings_k5i31")
+script = ExtResource("14_uhb8u")
+
+[node name="RETRIED" type="Label" parent="Win_Lose/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+text = "Retried Cards:"
+label_settings = SubResource("LabelSettings_lpcgk")
+uppercase = true
+
+[node name="retried value" type="Label" parent="Win_Lose/VBoxContainer/RETRIED"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "1000"
+label_settings = SubResource("LabelSettings_k5i31")
+script = ExtResource("14_uhb8u")
+
+[node name="critical" type="Label" parent="Win_Lose/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+text = "Critical Hits:"
+label_settings = SubResource("LabelSettings_lpcgk")
+uppercase = true
+
+[node name="critical value" type="Label" parent="Win_Lose/VBoxContainer/critical"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "1000"
+label_settings = SubResource("LabelSettings_k5i31")
+script = ExtResource("14_uhb8u")
+
+[node name="Back to Home" type="TextureButton" parent="Win_Lose/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_nfin7")
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = ExtResource("7_3w145")
+stretch_mode = 5
+script = ExtResource("15_tr7qq")
+target_scene = "res://Scenes/Main Screen.tscn"
+
+[node name="Label" type="Label" parent="Win_Lose/VBoxContainer/Back to Home"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.5
+offset_top = -56.5
+offset_right = 94.5
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "HOME"
+label_settings = SubResource("LabelSettings_rq1xa")

@@ -1,0 +1,801 @@
+[gd_scene load_steps=55 format=3 uid="uid://dke8vekm82m5q"]
+
+[ext_resource type="Texture2D" uid="uid://4u5bvwlq44e3" path="res://Sprites/main background.png" id="1_0djp2"]
+[ext_resource type="Shader" path="res://Shaders/outline.gdshader" id="2_w8ged"]
+[ext_resource type="Texture2D" uid="uid://dtrfjnghw2ml3" path="res://Sprites/blank button.png" id="3_d0ufp"]
+[ext_resource type="FontFile" uid="uid://brfg84na7flqy" path="res://Fonts/Tiny5-Regular.ttf" id="4_2vu5u"]
+[ext_resource type="Script" path="res://Scripts/button.gd" id="4_ht3nj"]
+[ext_resource type="Texture2D" uid="uid://7ftsw26l8ru0" path="res://Sprites/character1.png" id="5_2p8yh"]
+[ext_resource type="Script" path="res://Scripts/Player Tag.gd" id="7_tcou7"]
+[ext_resource type="Script" path="res://Scripts/player.gd" id="8_w5vde"]
+[ext_resource type="Texture2D" uid="uid://bxjucktede1cy" path="res://Sprites/chest1.png" id="8_xfutv"]
+[ext_resource type="Texture2D" uid="uid://27fcqag6huuf" path="res://Sprites/legs1.png" id="9_1y5hl"]
+[ext_resource type="Script" path="res://Scripts/chestplate.gd" id="9_qdpkw"]
+[ext_resource type="Script" path="res://Scripts/Inputs.gd" id="9_u7aeo"]
+[ext_resource type="Script" path="res://Scripts/leggings.gd" id="11_3b3fw"]
+[ext_resource type="Texture2D" uid="uid://vqcrvmbftqgv" path="res://Sprites/empty.png" id="12_xt7u1"]
+[ext_resource type="Texture2D" uid="uid://dtmupjli53ast" path="res://Sprites/chest2.png" id="13_ahs74"]
+[ext_resource type="Texture2D" uid="uid://bnbfiggmucsfn" path="res://Sprites/legs2.png" id="16_giyum"]
+[ext_resource type="Texture2D" uid="uid://tjv6he2tawma" path="res://Sprites/sword1.png" id="17_8ptte"]
+[ext_resource type="FontFile" uid="uid://d58uaaqrylpl" path="res://Fonts/MinecraftRegular-Bmg3.otf" id="18_jcx6v"]
+[ext_resource type="Script" path="res://Scripts/weaponButton.gd" id="18_k3ve5"]
+[ext_resource type="Texture2D" uid="uid://kyib2pxkt11x" path="res://Sprites/sword2.png" id="19_um7xh"]
+[ext_resource type="Texture2D" uid="uid://ccj7v6ll7r6dv" path="res://Sprites/sword3.png" id="20_h4igw"]
+[ext_resource type="Texture2D" uid="uid://u6uwjnbonq85" path="res://Sprites/staff1.png" id="21_8mjfx"]
+[ext_resource type="Texture2D" uid="uid://26sr3uxvjvao" path="res://Sprites/staff2.png" id="22_l0n8u"]
+[ext_resource type="Texture2D" uid="uid://m4p2824fnn3t" path="res://Sprites/staff3.png" id="23_euxf3"]
+[ext_resource type="Texture2D" uid="uid://dno0i8q51b2n3" path="res://Sprites/axe1.png" id="24_25bwx"]
+[ext_resource type="Texture2D" uid="uid://cbtlb8w5r1fy3" path="res://Sprites/axe2.png" id="25_28418"]
+[ext_resource type="Texture2D" uid="uid://cg0i8xxx1m0i3" path="res://Sprites/axe3.png" id="26_ehtxv"]
+[ext_resource type="Script" path="res://Scripts/flashcards.gd" id="28_8tu0i"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_um8m0"]
+texture = ExtResource("1_0djp2")
+
+[sub_resource type="Gradient" id="Gradient_lrxpf"]
+offsets = PackedFloat32Array(0, 0.824675)
+colors = PackedColorArray(0, 0, 0, 0.733333, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c8h7t"]
+gradient = SubResource("Gradient_lrxpf")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.288991, 0.848624)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4w2a0"]
+shader = ExtResource("2_w8ged")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8nxdv"]
+font = ExtResource("4_2vu5u")
+font_size = 168
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3f8u2"]
+shader = ExtResource("2_w8ged")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_w3vpt"]
+font = ExtResource("4_2vu5u")
+font_size = 56
+
+[sub_resource type="LabelSettings" id="LabelSettings_5jxpl"]
+font = ExtResource("4_2vu5u")
+font_size = 64
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qq3u2"]
+bg_color = Color(0, 0, 0, 0.8)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_detail = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_b3lwd"]
+font = ExtResource("4_2vu5u")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_vleut"]
+font = ExtResource("4_2vu5u")
+font_color = Color(0.31802, 0.31802, 0.31802, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_85kw5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fu2b1"]
+shader = ExtResource("2_w8ged")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_237so"]
+font = ExtResource("4_2vu5u")
+font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ju08"]
+bg_color = Color(0.0728426, 0.0728426, 0.0728426, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_tiwer"]
+font = ExtResource("4_2vu5u")
+font_size = 48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bgp5s"]
+shader = ExtResource("2_w8ged")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_63bf8"]
+font = ExtResource("18_jcx6v")
+font_size = 20
+font_color = Color(0.359069, 0.359069, 0.359069, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_es3qf"]
+shader = ExtResource("2_w8ged")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mofhm"]
+shader = ExtResource("2_w8ged")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qly1x"]
+shader = ExtResource("2_w8ged")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ecq8m"]
+shader = ExtResource("2_w8ged")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ee1bj"]
+shader = ExtResource("2_w8ged")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_038j6"]
+shader = ExtResource("2_w8ged")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fobuw"]
+shader = ExtResource("2_w8ged")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ctbkv"]
+shader = ExtResource("2_w8ged")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[node name="Node" type="Node"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Background" type="Panel" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1958.0
+offset_bottom = 960.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_um8m0")
+
+[node name="Button Shadow" type="Sprite2D" parent="Control"]
+position = Vector2(1466, 880)
+scale = Vector2(18.0061, 4.1164)
+texture = SubResource("GradientTexture2D_c8h7t")
+
+[node name="Player shadow" type="Sprite2D" parent="Control"]
+position = Vector2(254, 914)
+scale = Vector2(10.5867, 2.42025)
+texture = SubResource("GradientTexture2D_c8h7t")
+
+[node name="Settings Shadow" type="Sprite2D" parent="Control"]
+position = Vector2(647, 884)
+scale = Vector2(7.10586, 1.62449)
+texture = SubResource("GradientTexture2D_c8h7t")
+
+[node name="Back Button Shadow" type="Sprite2D" parent="Control"]
+position = Vector2(159, 92)
+scale = Vector2(7.10586, 1.62449)
+texture = SubResource("GradientTexture2D_c8h7t")
+
+[node name="Play" type="TextureButton" parent="Control"]
+material = SubResource("ShaderMaterial_4w2a0")
+layout_mode = 2
+offset_left = 1090.0
+offset_top = 688.0
+offset_right = 1869.0
+offset_bottom = 910.0
+texture_normal = ExtResource("3_d0ufp")
+stretch_mode = 0
+script = ExtResource("4_ht3nj")
+target_scene = "res://Scenes/Gameplay.tscn"
+
+[node name="Play Label" type="Label" parent="Control/Play"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -177.0
+offset_top = -102.5
+offset_right = 201.0
+offset_bottom = 86.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLAY"
+label_settings = SubResource("LabelSettings_8nxdv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Exit Button" type="TextureButton" parent="Control"]
+material = SubResource("ShaderMaterial_3f8u2")
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 309.0
+offset_bottom = 101.0
+texture_normal = ExtResource("3_d0ufp")
+stretch_mode = 5
+script = ExtResource("4_ht3nj")
+target_scene = "res://Scenes/Title Screen.tscn"
+
+[node name="Exit Label" type="Label" parent="Control/Exit Button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.5
+offset_top = -47.5
+offset_right = 76.5
+offset_bottom = 33.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"
+label_settings = SubResource("LabelSettings_w3vpt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Character1" type="Sprite2D" parent="Control"]
+position = Vector2(253, 638)
+scale = Vector2(24.3057, 24.3057)
+texture = ExtResource("5_2p8yh")
+script = ExtResource("8_w5vde")
+
+[node name="Chestplate" type="Sprite2D" parent="Control/Character1"]
+position = Vector2(0, 1.99686)
+scale = Vector2(1, 1.00547)
+texture = ExtResource("8_xfutv")
+script = ExtResource("9_qdpkw")
+
+[node name="Leggings" type="Sprite2D" parent="Control/Character1"]
+position = Vector2(-2.98023e-08, 8.02281)
+texture = ExtResource("9_1y5hl")
+script = ExtResource("11_3b3fw")
+
+[node name="Player tag background" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 110.5
+offset_top = 253.0
+offset_right = 397.5
+offset_bottom = 327.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.403922)
+
+[node name="Player tag" type="Label" parent="Control/Player tag background"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 76.0
+offset_bottom = 72.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 15
+label_settings = SubResource("LabelSettings_5jxpl")
+script = ExtResource("7_tcou7")
+
+[node name="Gameplay Settings" type="Panel" parent="Control"]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 400.0
+offset_right = 815.0
+offset_bottom = 888.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qq3u2")
+script = ExtResource("9_u7aeo")
+
+[node name="Player" type="Label" parent="Control/Gameplay Settings"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 241.0
+offset_bottom = 76.0
+text = "PLAYER"
+label_settings = SubResource("LabelSettings_b3lwd")
+
+[node name="Username input" type="LineEdit" parent="Control/Gameplay Settings/Player"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 39.0
+offset_right = 144.0
+offset_bottom = 81.0
+theme_override_fonts/font = ExtResource("4_2vu5u")
+theme_override_font_sizes/font_size = 16
+placeholder_text = "Player username"
+max_length = 8
+caret_blink = true
+
+[node name="Gender Selection" type="OptionButton" parent="Control/Gameplay Settings/Player"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.208
+anchor_bottom = 0.305
+offset_left = 149.0
+offset_top = 40.0
+offset_right = 225.864
+offset_bottom = 63.53
+selected = 0
+item_count = 2
+popup/item_0/text = "Male"
+popup/item_1/text = "Female"
+popup/item_1/id = 1
+
+[node name="Inventory" type="Label" parent="Control/Gameplay Settings"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 111.0
+offset_right = 152.0
+offset_bottom = 147.0
+text = "Inventory"
+label_settings = SubResource("LabelSettings_b3lwd")
+uppercase = true
+
+[node name="Chestplate" type="Label" parent="Control/Gameplay Settings/Inventory"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 38.0
+offset_right = 73.0
+offset_bottom = 56.0
+text = "Chestplate"
+label_settings = SubResource("LabelSettings_vleut")
+
+[node name="Chestplate Selection" type="HBoxContainer" parent="Control/Gameplay Settings/Inventory/Chestplate"]
+layout_mode = 0
+offset_top = 29.0
+offset_right = 280.0
+offset_bottom = 90.0
+
+[node name="noSelection" type="TextureButton" parent="Control/Gameplay Settings/Inventory/Chestplate/Chestplate Selection"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_xt7u1")
+stretch_mode = 5
+
+[node name="Chest1" type="TextureButton" parent="Control/Gameplay Settings/Inventory/Chestplate/Chestplate Selection"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("8_xfutv")
+stretch_mode = 5
+
+[node name="Chest2" type="TextureButton" parent="Control/Gameplay Settings/Inventory/Chestplate/Chestplate Selection"]
+material = SubResource("ShaderMaterial_85kw5")
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("13_ahs74")
+stretch_mode = 5
+
+[node name="Leggings" type="Label" parent="Control/Gameplay Settings/Inventory"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 148.0
+offset_right = 72.0
+offset_bottom = 166.0
+text = "Leggings"
+label_settings = SubResource("LabelSettings_vleut")
+
+[node name="Leggings Selection" type="HBoxContainer" parent="Control/Gameplay Settings/Inventory/Leggings"]
+layout_mode = 0
+offset_top = 29.0
+offset_right = 280.0
+offset_bottom = 90.0
+
+[node name="noSelection" type="TextureButton" parent="Control/Gameplay Settings/Inventory/Leggings/Leggings Selection"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_xt7u1")
+stretch_mode = 5
+
+[node name="Legs1" type="TextureButton" parent="Control/Gameplay Settings/Inventory/Leggings/Leggings Selection"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_1y5hl")
+stretch_mode = 5
+
+[node name="Legs2" type="TextureButton" parent="Control/Gameplay Settings/Inventory/Leggings/Leggings Selection"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("16_giyum")
+stretch_mode = 5
+
+[node name="weapon" type="Label" parent="Control/Gameplay Settings/Inventory"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 252.0
+offset_right = 72.0
+offset_bottom = 270.0
+text = "Weapons
+"
+label_settings = SubResource("LabelSettings_vleut")
+
+[node name="weapons Selection" type="HBoxContainer" parent="Control/Gameplay Settings/Inventory/weapon"]
+layout_mode = 0
+offset_top = 29.0
+offset_right = 280.0
+offset_bottom = 90.0
+
+[node name="TextureButton" type="TextureButton" parent="Control/Gameplay Settings/Inventory/weapon/weapons Selection"]
+material = SubResource("ShaderMaterial_fu2b1")
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_d0ufp")
+stretch_mode = 5
+script = ExtResource("4_ht3nj")
+
+[node name="Label" type="Label" parent="Control/Gameplay Settings/Inventory/weapon/weapons Selection/TextureButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.0
+offset_top = -23.0
+offset_right = 57.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Select"
+label_settings = SubResource("LabelSettings_237so")
+uppercase = true
+
+[node name="Weapons" type="Panel" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 1960.0
+offset_bottom = 959.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+
+[node name="Background" type="Panel" parent="Control/Weapons"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -253.5
+offset_top = -210.5
+offset_right = 267.5
+offset_bottom = 344.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0ju08")
+
+[node name="Label" type="Label" parent="Control/Weapons/Background"]
+layout_mode = 0
+offset_left = 33.5
+offset_top = 23.5
+offset_right = 281.5
+offset_bottom = 95.5
+text = "Weapons"
+label_settings = SubResource("LabelSettings_tiwer")
+uppercase = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Weapons/Background"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -244.5
+offset_top = -191.5
+offset_right = 242.5
+offset_bottom = 229.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="Sword Group" type="HBoxContainer" parent="Control/Weapons/Background/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="sword1" type="TextureButton" parent="Control/Weapons/Background/VBoxContainer/Sword Group"]
+material = SubResource("ShaderMaterial_bgp5s")
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("17_8ptte")
+stretch_mode = 5
+script = ExtResource("18_k3ve5")
+weaponLevel = 1
+
+[node name="Label" type="Label" parent="Control/Weapons/Background/VBoxContainer/Sword Group/sword1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.5
+offset_top = 113.0
+offset_right = 55.5
+offset_bottom = 133.0
+grow_horizontal = 2
+text = "Shortsword"
+label_settings = SubResource("LabelSettings_63bf8")
+
+[node name="sword2" type="TextureButton" parent="Control/Weapons/Background/VBoxContainer/Sword Group"]
+material = SubResource("ShaderMaterial_es3qf")
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("19_um7xh")
+stretch_mode = 5
+script = ExtResource("18_k3ve5")
+weaponLevel = 4
+
+[node name="Label" type="Label" parent="Control/Weapons/Background/VBoxContainer/Sword Group/sword2"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.5
+offset_top = 113.0
+offset_right = 69.5
+offset_bottom = 133.0
+grow_horizontal = 2
+text = "Straightsword"
+label_settings = SubResource("LabelSettings_63bf8")
+
+[node name="sword3" type="TextureButton" parent="Control/Weapons/Background/VBoxContainer/Sword Group"]
+material = SubResource("ShaderMaterial_mofhm")
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("20_h4igw")
+stretch_mode = 5
+script = ExtResource("18_k3ve5")
+weaponLevel = 7
+
+[node name="Label" type="Label" parent="Control/Weapons/Background/VBoxContainer/Sword Group/sword3"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -68.5
+offset_top = 113.0
+offset_right = 71.5
+offset_bottom = 133.0
+grow_horizontal = 2
+text = "Greatblade"
+label_settings = SubResource("LabelSettings_63bf8")
+horizontal_alignment = 1
+
+[node name="staff group" type="HBoxContainer" parent="Control/Weapons/Background/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="staff1" type="TextureButton" parent="Control/Weapons/Background/VBoxContainer/staff group"]
+material = SubResource("ShaderMaterial_qly1x")
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("21_8mjfx")
+stretch_mode = 5
+script = ExtResource("18_k3ve5")
+weaponLevel = 2
+
+[node name="Label" type="Label" parent="Control/Weapons/Background/VBoxContainer/staff group/staff1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.5
+offset_top = 113.0
+offset_right = 55.5
+offset_bottom = 133.0
+grow_horizontal = 2
+text = "Begginers Wand"
+label_settings = SubResource("LabelSettings_63bf8")
+
+[node name="staff2" type="TextureButton" parent="Control/Weapons/Background/VBoxContainer/staff group"]
+material = SubResource("ShaderMaterial_ecq8m")
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("22_l0n8u")
+stretch_mode = 5
+script = ExtResource("18_k3ve5")
+weaponLevel = 5
+
+[node name="Label" type="Label" parent="Control/Weapons/Background/VBoxContainer/staff group/staff2"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.5
+offset_top = 113.0
+offset_right = 55.5
+offset_bottom = 133.0
+grow_horizontal = 2
+text = "Travelers Staff"
+label_settings = SubResource("LabelSettings_63bf8")
+
+[node name="staff3" type="TextureButton" parent="Control/Weapons/Background/VBoxContainer/staff group"]
+material = SubResource("ShaderMaterial_ee1bj")
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("23_euxf3")
+stretch_mode = 5
+script = ExtResource("18_k3ve5")
+weaponLevel = 8
+
+[node name="Label" type="Label" parent="Control/Weapons/Background/VBoxContainer/staff group/staff3"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.5
+offset_top = 113.0
+offset_right = 55.5
+offset_bottom = 133.0
+grow_horizontal = 2
+text = "Royal Scepter"
+label_settings = SubResource("LabelSettings_63bf8")
+
+[node name="Axe Group" type="HBoxContainer" parent="Control/Weapons/Background/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="axe1" type="TextureButton" parent="Control/Weapons/Background/VBoxContainer/Axe Group"]
+material = SubResource("ShaderMaterial_038j6")
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("24_25bwx")
+stretch_mode = 5
+script = ExtResource("18_k3ve5")
+weaponLevel = 3
+
+[node name="Label" type="Label" parent="Control/Weapons/Background/VBoxContainer/Axe Group/axe1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.5
+offset_top = 113.0
+offset_right = 55.5
+offset_bottom = 133.0
+grow_horizontal = 2
+text = "Hatchet"
+label_settings = SubResource("LabelSettings_63bf8")
+horizontal_alignment = 1
+
+[node name="axe2" type="TextureButton" parent="Control/Weapons/Background/VBoxContainer/Axe Group"]
+material = SubResource("ShaderMaterial_fobuw")
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("25_28418")
+stretch_mode = 5
+script = ExtResource("18_k3ve5")
+weaponLevel = 6
+
+[node name="Label" type="Label" parent="Control/Weapons/Background/VBoxContainer/Axe Group/axe2"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.5
+offset_top = 113.0
+offset_right = 55.5
+offset_bottom = 133.0
+grow_horizontal = 2
+text = "Battle-axe"
+label_settings = SubResource("LabelSettings_63bf8")
+
+[node name="axe3" type="TextureButton" parent="Control/Weapons/Background/VBoxContainer/Axe Group"]
+material = SubResource("ShaderMaterial_ctbkv")
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("26_ehtxv")
+stretch_mode = 5
+script = ExtResource("18_k3ve5")
+weaponLevel = 9
+
+[node name="Label" type="Label" parent="Control/Weapons/Background/VBoxContainer/Axe Group/axe3"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.5
+offset_top = 113.0
+offset_right = 55.5
+offset_bottom = 133.0
+grow_horizontal = 2
+text = "War-axe"
+label_settings = SubResource("LabelSettings_63bf8")
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Control"]
+layout_mode = 0
+
+[node name="Control" type="Control" parent="Control/Panel"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("28_8tu0i")
+
+[connection signal="text_changed" from="Control/Gameplay Settings/Player/Username input" to="Control/Player tag background/Player tag" method="_on_line_edit_text_changed"]
+[connection signal="text_changed" from="Control/Gameplay Settings/Player/Username input" to="Control/Gameplay Settings" method="_on_line_edit_text_changed"]
+[connection signal="item_selected" from="Control/Gameplay Settings/Player/Gender Selection" to="Control/Character1" method="_on_option_button_item_selected"]
+[connection signal="item_selected" from="Control/Gameplay Settings/Player/Gender Selection" to="Control/Gameplay Settings" method="_on_option_button_item_selected"]
+[connection signal="pressed" from="Control/Gameplay Settings/Inventory/Chestplate/Chestplate Selection/noSelection" to="Control/Character1/Chestplate" method="_on_no_selection_pressed"]
+[connection signal="pressed" from="Control/Gameplay Settings/Inventory/Chestplate/Chestplate Selection/Chest1" to="Control/Character1/Chestplate" method="_on_chest_1_pressed"]
+[connection signal="pressed" from="Control/Gameplay Settings/Inventory/Chestplate/Chestplate Selection/Chest2" to="Control/Character1/Chestplate" method="_on_chest_2_pressed"]
+[connection signal="pressed" from="Control/Gameplay Settings/Inventory/Leggings/Leggings Selection/noSelection" to="Control/Character1/Leggings" method="_on_no_selection_pressed"]
+[connection signal="pressed" from="Control/Gameplay Settings/Inventory/Leggings/Leggings Selection/Legs1" to="Control/Character1/Leggings" method="_on_legs_1_pressed"]
+[connection signal="pressed" from="Control/Gameplay Settings/Inventory/Leggings/Leggings Selection/Legs2" to="Control/Character1/Leggings" method="_on_legs_2_pressed"]
+[connection signal="pressed" from="Control/Gameplay Settings/Inventory/weapon/weapons Selection/TextureButton" to="Control/Gameplay Settings" method="_on_texture_button_pressed"]
+[connection signal="gui_input" from="Control/Weapons" to="Control/Gameplay Settings" method="_on_weapons_gui_input"]

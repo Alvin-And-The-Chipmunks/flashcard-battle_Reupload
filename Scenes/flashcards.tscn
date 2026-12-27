@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://eo1m5ykviot4"]
+
+[ext_resource type="Script" path="res://Scripts/flashcards.gd" id="1_na52v"]
+[ext_resource type="Texture2D" uid="uid://dtrfjnghw2ml3" path="res://Sprites/blank button.png" id="2_nssbo"]
+[ext_resource type="Script" path="res://Scripts/button.gd" id="2_rjyp3"]
+[ext_resource type="FontFile" uid="uid://brfg84na7flqy" path="res://Fonts/Tiny5-Regular.ttf" id="4_3pq72"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_apfxb"]
+font = ExtResource("4_3pq72")
+font_size = 32
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+script = ExtResource("1_na52v")
+
+[node name="TextureButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1697.0
+offset_top = 15.0
+offset_right = 1902.0
+offset_bottom = 75.0
+texture_normal = ExtResource("2_nssbo")
+stretch_mode = 5
+script = ExtResource("2_rjyp3")
+target_scene = "res://Scenes/Main Screen.tscn"
+
+[node name="Label" type="Label" parent="TextureButton"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 8.0
+offset_right = 142.0
+offset_bottom = 44.0
+text = "BACK"
+label_settings = SubResource("LabelSettings_apfxb")

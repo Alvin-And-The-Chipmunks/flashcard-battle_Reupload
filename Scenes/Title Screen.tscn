@@ -1,0 +1,124 @@
+[gd_scene load_steps=11 format=3 uid="uid://bhm5f01y4am3b"]
+
+[ext_resource type="Texture2D" uid="uid://5dw3w0hw4qc4" path="res://Sprites/Title Screen Background.png" id="1_3an81"]
+[ext_resource type="Texture2D" uid="uid://c7u8jr2kehrna" path="res://Sprites/game-logo.png" id="2_5ycpj"]
+[ext_resource type="Shader" path="res://Shaders/outline.gdshader" id="3_frtrs"]
+[ext_resource type="Texture2D" uid="uid://dtrfjnghw2ml3" path="res://Sprites/blank button.png" id="4_0flln"]
+[ext_resource type="Script" path="res://Scripts/button.gd" id="5_mkx8r"]
+[ext_resource type="FontFile" uid="uid://brfg84na7flqy" path="res://Fonts/Tiny5-Regular.ttf" id="6_qgn24"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dqwq1"]
+texture = ExtResource("1_3an81")
+modulate_color = Color(0.753984, 0.753984, 0.753984, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y54au"]
+shader = ExtResource("3_frtrs")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kksxy"]
+font = ExtResource("6_qgn24")
+font_size = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hyg6u"]
+shader = ExtResource("3_frtrs")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[node name="Game" type="Node"]
+
+[node name="Main Menu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Main Menu"]
+layout_mode = 1
+offset_right = 1920.0
+offset_bottom = 960.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_dqwq1")
+
+[node name="Title" type="Sprite2D" parent="Main Menu"]
+position = Vector2(932, 216)
+scale = Vector2(6.75, 6.75)
+texture = ExtResource("2_5ycpj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Main Menu"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -526.0
+offset_right = -192.0
+offset_bottom = -480.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(10, 10)
+theme_override_constants/separation = 2
+
+[node name="Play" type="TextureButton" parent="Main Menu/VBoxContainer"]
+material = SubResource("ShaderMaterial_y54au")
+layout_mode = 2
+texture_normal = ExtResource("4_0flln")
+stretch_mode = 5
+script = ExtResource("5_mkx8r")
+target_scene = "res://Scenes/Main Screen.tscn"
+
+[node name="Play Label" type="Label" parent="Main Menu/VBoxContainer/Play"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -4.66667
+offset_right = 9.0
+offset_bottom = 4.33333
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLAY"
+label_settings = SubResource("LabelSettings_kksxy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit" type="TextureButton" parent="Main Menu/VBoxContainer"]
+material = SubResource("ShaderMaterial_hyg6u")
+layout_mode = 2
+texture_normal = ExtResource("4_0flln")
+stretch_mode = 5
+script = ExtResource("5_mkx8r")
+
+[node name="Quit Label" type="Label" parent="Main Menu/VBoxContainer/Quit"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -5.5
+offset_right = 9.0
+offset_bottom = 3.5
+grow_horizontal = 2
+grow_vertical = 2
+text = " QUIT"
+label_settings = SubResource("LabelSettings_kksxy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Main Menu/VBoxContainer/Quit" to="Main Menu/VBoxContainer/Play" method="_on_quit_pressed"]
